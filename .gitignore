@@ -1,0 +1,14 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Java build output
+target/
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# Secrets
+.env
