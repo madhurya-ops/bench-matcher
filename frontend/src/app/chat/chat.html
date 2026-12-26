@@ -1,0 +1,18 @@
+@if (open()) {
+  <aside class="chat card">
+    <div class="chat-head">
+      <strong>Staffing assistant</strong>
+      <button class="plain" (click)="open.set(false)">Close</button>
+    </div>
+    <div class="chat-log" aria-live="polite">
+      @for (m of messages(); track $index) { <p [class]="m.from">{{ m.text }}</p> }
+      @if (waiting()) { <p class="bot muted">Thinking...</p> }
+    </div>
+    <form class="chat-form" (ngSubmit)="send()">
+      <input name="question" [(ngModel)]="text" maxlength="500" placeholder="Type a question" aria-label="Question" />
+      <button type="submit" [disabled]="waiting()">Send</button>
+    </form>
+  </aside>
+} @else {
+  <button class="chat-open" (click)="open.set(true)">Ask the assistant</button>
+}

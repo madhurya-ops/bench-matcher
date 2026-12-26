@@ -1,0 +1,69 @@
+@if (message()) { <p class="success">{{ message() }}</p> }
+@if (error()) { <p class="error">{{ error() }}</p> }
+
+<section class="card">
+  <h2>Projects</h2>
+  <div class="scroll"><table>
+    <tr><th>Name</th><th>Skills</th><th>Min years</th><th>Starts</th><th>Owner</th><th></th></tr>
+    @for (p of projects(); track p.id) {
+      <tr [class.active]="p.id === current()?.id">
+        <td>{{ p.name }}</td>
+        <td>{{ p.skills.join(', ') }}</td>
+        <td>{{ p.minExperience }}</td>
+        <td>{{ p.startDate | date: 'd MMM y' }}</td>
+        <td>{{ p.createdBy }}</td>
+        <td><button class="plain" (click)="open(p)">View matches</button></td>
+      </tr>
+    }
+  </table></div>
+</section>
+
+@if (current(); as project) {
+  <section class="card">
+    <h2>Best matches for {{ project.name }}</h2>
+    @if (matches().length) {
+      <div class="scroll"><table>
+        <tr><th></th><th>Score</th><th>Name</th><th>Years</th><th>Available from</th><th>Has</th><th>Missing</th></tr>
+        @for (m of matches(); track m.associate.id) {
+          <tr>
+            <td><input type="checkbox" [disabled]="!isMine()" [checked]="chosen().includes(m.associate.id)"
+                (change)="toggleChosen(m.associate.id)" [attr.aria-label]="'Select ' + m.associate.fullName" /></td>
+            <td><b>{{ m.score }}</b></td>
+            <td>{{ m.associate.fullName }}</td>
+            <td>{{ m.associate.experienceYears }}</td>
+            <td>{{ m.associate.availableFrom | date: 'd MMM y' }}</td>
+            <td>{{ m.matchedSkills.join(', ') }}</td>
+            <td>{{ m.missingSkills.join(', ') || 'None' }}</td>
+          </tr>
+        }
+      </table></div>
+      @if (isMine()) {
+        <button [disabled]="!chosen().length" (click)="postSelection()">
+          Post selection ({{ chosen().length }})
+        </button>
+      } @else {
+        <p class="muted">Only {{ project.createdBy }} can post a selection for this project.</p>
+      }
+    } @else {
+      <p class="muted">No one on the bench has these skills.</p>
+    }
+  </section>
+}
+
+<form class="card" (ngSubmit)="createProject()">
+  <h2>Create project</h2>
+  <div class="row">
+    <label>Project name <input name="name" [(ngModel)]="form().name" required /></label>
+    <label>Minimum years
+      <input name="years" type="number" min="0" [(ngModel)]="form().minExperience" required />
+    </label>
+    <label>Start date <input name="start" type="date" [(ngModel)]="form().startDate" required /></label>
+  </div>
+  <div class="skills">
+    @for (skill of skills(); track skill) {
+      <label><input type="checkbox" [checked]="form().skills.includes(skill)" (change)="toggleSkill(skill)" />
+        {{ skill }}</label>
+    }
+  </div>
+  <button type="submit">Create project</button>
+</form>

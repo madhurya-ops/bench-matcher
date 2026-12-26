@@ -1,0 +1,17 @@
+@if (auth.session(); as user) {
+  <header class="topbar">
+    <strong>Bench-to-Project Matcher</strong>
+    <span>
+      {{ user.fullName }} ({{ user.role }})
+      <button class="plain" (click)="auth.logout()">Log out</button>
+    </span>
+  </header>
+}
+
+<main>
+  <router-outlet />
+</main>
+
+@if (auth.session()) {
+  <app-chat />
+}

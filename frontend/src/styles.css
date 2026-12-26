@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f3f5f8; color: #1c2430; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 96px; }
+h1 { font-size: 22px; margin: 0 0 16px; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+
+.topbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
+  padding: 12px 24px; background: #17375e; color: #fff; }
+.topbar .plain { color: #fff; border-color: #fff; margin-left: 12px; }
+.card { background: #fff; border: 1px solid #d9dfe7; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+.login { max-width: 380px; margin: 10vh auto; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.tiles b { font-size: 28px; margin-right: 6px; }
+
+label { display: block; font-size: 14px; }
+input:not([type='checkbox']) { width: 100%; padding: 8px; margin: 4px 0 12px; font: inherit;
+  border: 1px solid #9aa7b6; border-radius: 6px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 16px; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 16px; }
+
+button { padding: 8px 14px; font: inherit; border: 1px solid #1f5fa8; border-radius: 6px;
+  background: #1f5fa8; color: #fff; cursor: pointer; }
+button.plain { background: transparent; color: #1f5fa8; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.scroll { overflow-x: auto; margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e3e8ee; }
+tr.active { background: #e8f0fa; }
+.muted { color: #5b6878; }
+.error { color: #a61b1b; }
+.success { color: #17693a; }
+
+.chat-open { position: fixed; right: 20px; bottom: 20px; }
+.chat { position: fixed; right: 20px; bottom: 20px; width: min(380px, calc(100vw - 40px)); margin: 0;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.2); }
+.chat-head, .chat-form { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+.chat-form input { margin: 0; }
+.chat-log { height: 320px; overflow-y: auto; margin: 12px 0; }
+.chat-log p { white-space: pre-wrap; padding: 8px 12px; border-radius: 8px; margin: 0 0 8px; background: #eef1f5; }
+.chat-log p.you { background: #dcebfb; margin-left: 32px; }

@@ -1,0 +1,9 @@
+<form class="card login" (ngSubmit)="submit()">
+  <h1>Bench-to-Project Matcher</h1>
+  <label>Username <input name="username" [(ngModel)]="username" required autocomplete="username" /></label>
+  <label>Password
+    <input name="password" type="password" [(ngModel)]="password" required autocomplete="current-password" />
+  </label>
+  @if (error()) { <p class="error">{{ error() }}</p> }
+  <button type="submit">Log in</button>
+</form>

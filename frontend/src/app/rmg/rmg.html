@@ -1,0 +1,66 @@
+@if (summary(); as s) {
+  <div class="tiles">
+    <div class="card"><b>{{ s.onBench }}</b> on bench</div>
+    <div class="card"><b>{{ s.selected }}</b> selected, waiting for you</div>
+    <div class="card"><b>{{ s.allocated }}</b> allocated</div>
+  </div>
+}
+@if (message()) { <p class="success">{{ message() }}</p> }
+@if (error()) { <p class="error">{{ error() }}</p> }
+
+<section class="card">
+  <h2>Posted selections</h2>
+  @if (selections().length) {
+    <div class="scroll"><table>
+      <tr><th>Associate</th><th>Project</th><th>Selected by</th><th>When</th><th></th></tr>
+      @for (s of selections(); track s.id) {
+        <tr>
+          <td>{{ s.associate.fullName }} ({{ s.associate.employeeId }})</td>
+          <td>{{ s.projectName }}</td>
+          <td>{{ s.selectedBy }}</td>
+          <td>{{ s.selectedAt | date: 'd MMM, h:mm a' }}</td>
+          <td><button (click)="release(s)">Remove from bench</button></td>
+        </tr>
+      }
+    </table></div>
+  } @else {
+    <p class="muted">No selections waiting.</p>
+  }
+</section>
+
+<form class="card" (ngSubmit)="save()">
+  <h2>{{ editingId() ? 'Edit associate' : 'Add associate' }}</h2>
+  <div class="row">
+    <label>Employee ID <input name="employeeId" [(ngModel)]="form().employeeId" required /></label>
+    <label>Full name <input name="fullName" [(ngModel)]="form().fullName" required /></label>
+    <label>Experience (years)
+      <input name="years" type="number" min="0" [(ngModel)]="form().experienceYears" required />
+    </label>
+    <label>Available from <input name="from" type="date" [(ngModel)]="form().availableFrom" required /></label>
+  </div>
+  <div class="skills">
+    @for (skill of skills(); track skill) {
+      <label><input type="checkbox" [checked]="form().skills.includes(skill)" (change)="toggleSkill(skill)" />
+        {{ skill }}</label>
+    }
+  </div>
+  <button type="submit">Save</button>
+  @if (editingId()) { <button type="button" class="plain" (click)="cancelEdit()">Cancel</button> }
+</form>
+
+<section class="card">
+  <h2>Bench</h2>
+  <div class="scroll"><table>
+    <tr><th>ID</th><th>Name</th><th>Years</th><th>Available from</th><th>Skills</th><th></th></tr>
+    @for (a of bench(); track a.id) {
+      <tr>
+        <td>{{ a.employeeId }}</td>
+        <td>{{ a.fullName }}</td>
+        <td>{{ a.experienceYears }}</td>
+        <td>{{ a.availableFrom | date: 'd MMM y' }}</td>
+        <td>{{ a.skills.join(', ') }}</td>
+        <td><button class="plain" (click)="edit(a)">Edit</button></td>
+      </tr>
+    }
+  </table></div>
+</section>
